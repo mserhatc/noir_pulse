@@ -103,7 +103,7 @@ class TrackInfo {
     TrackInfo(
       id: 'sakin_aglama',
       chapterNumber: 6,
-      title: 'SAKİN AĞLAMA',
+      title: 'SAKIN AĞLAMA',
       artist: 'BÖLÜM 6 • 92 BPM',
       difficultyLabel: 'ORTA',
       bpm: 92,
