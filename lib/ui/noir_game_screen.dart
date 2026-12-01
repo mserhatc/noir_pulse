@@ -51,7 +51,7 @@ class _NoirGameScreenState extends State<NoirGameScreen>
     );
   }
 
-  void _saveCurrentSession() {
+  Future<void> _saveCurrentSession() async {
     final game = _game;
     if (game == null) return;
     final currentScore = game.hudNotifier.value.score;
@@ -60,7 +60,14 @@ class _NoirGameScreenState extends State<NoirGameScreen>
     }
     final snapshot = game.exportSession(_currentChapterIndex);
     if (snapshot != null) {
-      ChapterProgress.saveSession(snapshot);
+      await ChapterProgress.saveSession(snapshot);
+    }
+  }
+
+  Future<void> _exitToMenu() async {
+    await _saveCurrentSession();
+    if (mounted) {
+      Navigator.of(context).pop();
     }
   }
 
@@ -272,7 +279,7 @@ class _NoirGameScreenState extends State<NoirGameScreen>
               NoirHud(
                 state: hudState,
                 onTogglePause: game.togglePause,
-                onBackToMenu: () => Navigator.of(context).pop(),
+                onBackToMenu: _exitToMenu,
               ),
 
               // Pause / Chapter Clear / Game Over Modal Overlay
@@ -297,7 +304,7 @@ class _NoirGameScreenState extends State<NoirGameScreen>
                     }
                   },
                   onLeaderboard: () => _openHighScores(hudState.score),
-                  onMenu: () => Navigator.of(context).pop(),
+                  onMenu: _exitToMenu,
                 ),
             ],
           );

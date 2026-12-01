@@ -98,21 +98,31 @@ class _NoirMenuScreenState extends State<NoirMenuScreen> {
     return '$min:$sec';
   }
 
+  Future<void> _resumeSavedGame() async {
+    final session = _savedSession;
+    if (session == null) return;
+    final chapterIdx = session.chapterIndex.clamp(0, _tracks.length - 1);
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => NoirGameScreen(
+          initialChapterIndex: chapterIdx,
+          resumeSession: session,
+        ),
+      ),
+    );
+    await _refreshProgress();
+  }
+
   Future<void> _startGame() async {
     if (_selectedTrackIndex > _highestUnlocked) return;
-    final resume = (_savedSession != null &&
-            _savedSession!.chapterIndex == _selectedTrackIndex)
-        ? _savedSession
-        : null;
-    if (resume == null) {
-      await ChapterProgress.clearSession();
-    }
+    await ChapterProgress.clearSession();
     if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => NoirGameScreen(
           initialChapterIndex: _selectedTrackIndex,
-          resumeSession: resume,
+          resumeSession: null,
         ),
       ),
     );
@@ -354,30 +364,80 @@ class _NoirMenuScreenState extends State<NoirMenuScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Start CTA
-              SizedBox(
-                height: 52,
-                child: ElevatedButton(
-                  onPressed: _startGame,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
+              // Resume unfinished game CTA (shown whenever a saved session exists)
+              if (_savedSession != null &&
+                  _savedSession!.chapterIndex >= 0 &&
+                  _savedSession!.chapterIndex < _tracks.length) ...[
+                SizedBox(
+                  height: 52,
+                  child: ElevatedButton.icon(
+                    onPressed: _resumeSavedGame,
+                    icon: const Icon(Icons.play_arrow_rounded, size: 22),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
-                  ),
-                  child: Text(
-                    (_savedSession != null &&
-                            _savedSession!.chapterIndex == _selectedTrackIndex)
-                        ? 'BÖLÜM ${_selectedTrackIndex + 1} DEVAM ET'
-                        : 'BÖLÜM ${_selectedTrackIndex + 1} BAŞLAT',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 3.0,
+                    label: Text(
+                      'DEVAM ET • BÖLÜM ${_savedSession!.chapterIndex + 1} (${_formatMs(_savedSession!.positionMs)})',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 2.0,
+                      ),
                     ),
                   ),
                 ),
+                const SizedBox(height: 10),
+              ],
+
+              // Start selected chapter CTA
+              SizedBox(
+                height: 52,
+                child: _savedSession != null
+                    ? OutlinedButton(
+                        onPressed: _startGame,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          side: const BorderSide(
+                            color: Colors.white70,
+                            width: 1.2,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                        child: Text(
+                          'BÖLÜM ${_selectedTrackIndex + 1} BAŞLAT',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 2.6,
+                          ),
+                        ),
+                      )
+                    : ElevatedButton(
+                        onPressed: _startGame,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          foregroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                        child: Text(
+                          'BÖLÜM ${_selectedTrackIndex + 1} BAŞLAT',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 3.0,
+                          ),
+                        ),
+                      ),
               ),
             ],
           ),
