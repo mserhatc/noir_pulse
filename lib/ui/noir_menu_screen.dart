@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:noir_pulse/api/score_provider.dart';
 import 'package:noir_pulse/models/chapter_progress.dart';
 import 'package:noir_pulse/models/track_info.dart';
 import 'package:noir_pulse/ui/noir_game_screen.dart';
+import 'package:noir_pulse/ui/score_overlays.dart';
+import 'package:noir_pulse/utils/game_utils.dart';
 
 class NoirMenuScreen extends StatefulWidget {
   const NoirMenuScreen({super.key});
@@ -12,29 +15,80 @@ class NoirMenuScreen extends StatefulWidget {
 
 class _NoirMenuScreenState extends State<NoirMenuScreen> {
   final List<TrackInfo> _tracks = TrackInfo.bundledTracks;
+  final ScoreProvider _scoreProvider = ScoreProvider();
   int _selectedTrackIndex = 0;
   int _highestUnlocked = ChapterProgress.cachedHighestUnlocked;
   SavedGameSession? _savedSession = ChapterProgress.cachedSession;
+  int _bestScore = 0;
 
   @override
   void initState() {
     super.initState();
-    _refreshProgress();
+    _initScoreAndProgress();
+  }
+
+  Future<void> _initScoreAndProgress() async {
+    try {
+      await GameUtils.initializeDeviceUuid();
+      _scoreProvider.sendScoreToApi();
+    } catch (_) {
+      // Headless widget tests without SharedPreferences plugin
+    }
+    await _refreshProgress();
   }
 
   Future<void> _refreshProgress() async {
     final unlocked = await ChapterProgress.loadHighestUnlocked();
     final saved = await ChapterProgress.loadSavedSession();
+    int best = _bestScore;
+    try {
+      best = await GameUtils.getBestScore();
+    } catch (_) {}
     if (!mounted) return;
     setState(() {
       _highestUnlocked = unlocked.clamp(0, _tracks.length - 1);
       _savedSession = saved;
+      _bestScore = best;
       if (saved != null && saved.chapterIndex <= _highestUnlocked) {
         _selectedTrackIndex = saved.chapterIndex;
       } else if (_selectedTrackIndex > _highestUnlocked) {
         _selectedTrackIndex = _highestUnlocked;
       }
     });
+  }
+
+  void _openProfileDialog({bool openScoresAfter = false}) {
+    showDialog<void>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.88),
+      builder: (_) => ProfileDialog(
+        scoreProvider: _scoreProvider,
+        onSaved: () {
+          if (openScoresAfter && mounted) {
+            _showScoreListDialog();
+          }
+        },
+      ),
+    );
+  }
+
+  void _showScoreListDialog() {
+    showDialog<void>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.88),
+      builder: (_) => ScoreListDialog(scoreProvider: _scoreProvider),
+    );
+  }
+
+  Future<void> _openHighScores() async {
+    if (await GameUtils.hasProfile()) {
+      await _scoreProvider.sendScoreToApi();
+      if (mounted) {
+        _showScoreListDialog();
+      }
+    } else if (mounted) {
+      _openProfileDialog(openScoresAfter: true);
+    }
   }
 
   String _formatMs(int ms) {
@@ -87,16 +141,53 @@ class _NoirMenuScreenState extends State<NoirMenuScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'NOIR PULSE',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 38,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 8.0,
-                  height: 1.0,
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'NOIR PULSE',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 34,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 6.5,
+                        height: 1.0,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => _openProfileDialog(),
+                    tooltip: 'Profil',
+                    icon: const Icon(
+                      Icons.person_outline_rounded,
+                      color: Colors.white70,
+                      size: 22,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: _openHighScores,
+                    tooltip: 'Skor Sıralaması',
+                    icon: const Icon(
+                      Icons.leaderboard_rounded,
+                      color: Colors.white,
+                      size: 22,
+                    ),
+                  ),
+                ],
               ),
+              if (_bestScore > 0) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'EN İYİ SKOR • $_bestScore',
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 2.0,
+                  ),
+                ),
+              ],
               const SizedBox(height: 10),
               const Text(
                 'Gerçek zamanlı FFT ses analizi ve şarkı sözü senkronlu Film Noir ritim oyunu. Her şarkı bir bölüm; kolaydan zora ilerle.',

@@ -4,12 +4,15 @@ import 'dart:io';
 import 'package:flame/game.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:noir_pulse/api/score_provider.dart';
 import 'package:noir_pulse/audio/noir_audio_engine.dart';
 import 'package:noir_pulse/game/noir_game.dart';
 import 'package:noir_pulse/lyrics/lrc_parser.dart';
 import 'package:noir_pulse/models/chapter_progress.dart';
 import 'package:noir_pulse/models/track_info.dart';
 import 'package:noir_pulse/ui/noir_hud.dart';
+import 'package:noir_pulse/ui/score_overlays.dart';
+import 'package:noir_pulse/utils/game_utils.dart';
 
 class NoirGameScreen extends StatefulWidget {
   const NoirGameScreen({
@@ -28,6 +31,7 @@ class NoirGameScreen extends StatefulWidget {
 class _NoirGameScreenState extends State<NoirGameScreen>
     with WidgetsBindingObserver {
   final NoirAudioEngine _audioEngine = NoirAudioEngine();
+  final ScoreProvider _scoreProvider = ScoreProvider();
   NoirPulseGame? _game;
   late int _currentChapterIndex;
   bool _loading = true;
@@ -50,9 +54,54 @@ class _NoirGameScreenState extends State<NoirGameScreen>
   void _saveCurrentSession() {
     final game = _game;
     if (game == null) return;
+    final currentScore = game.hudNotifier.value.score;
+    if (currentScore > 0) {
+      _persistAndSyncScore(currentScore);
+    }
     final snapshot = game.exportSession(_currentChapterIndex);
     if (snapshot != null) {
       ChapterProgress.saveSession(snapshot);
+    }
+  }
+
+  Future<void> _persistAndSyncScore(int score) async {
+    if (score <= 0) return;
+    try {
+      await GameUtils.saveBestScore(score);
+      await _scoreProvider.sendScoreToApi();
+    } catch (_) {}
+  }
+
+  Future<void> _openHighScores(int currentScore) async {
+    if (currentScore > 0) {
+      await GameUtils.saveBestScore(currentScore);
+    }
+    if (await GameUtils.hasProfile()) {
+      await _scoreProvider.sendScoreToApi();
+      if (mounted) {
+        showDialog<void>(
+          context: context,
+          barrierColor: Colors.black.withValues(alpha: 0.88),
+          builder: (_) => ScoreListDialog(scoreProvider: _scoreProvider),
+        );
+      }
+    } else if (mounted) {
+      showDialog<void>(
+        context: context,
+        barrierColor: Colors.black.withValues(alpha: 0.88),
+        builder: (_) => ProfileDialog(
+          scoreProvider: _scoreProvider,
+          onSaved: () {
+            if (mounted) {
+              showDialog<void>(
+                context: context,
+                barrierColor: Colors.black.withValues(alpha: 0.88),
+                builder: (_) => ScoreListDialog(scoreProvider: _scoreProvider),
+              );
+            }
+          },
+        ),
+      );
     }
   }
 
@@ -90,7 +139,11 @@ class _NoirGameScreenState extends State<NoirGameScreen>
       initialScore: carryScore,
       resumeSession: resumeSession,
       onTrackCompleted: (score) => _handleChapterCompleted(chapterIndex, score),
-      onGameOver: () => ChapterProgress.clearSession(),
+      onGameOver: () {
+        ChapterProgress.clearSession();
+        final finalScore = _game?.hudNotifier.value.score ?? 0;
+        _persistAndSyncScore(finalScore);
+      },
     );
 
     if (!mounted) return;
@@ -104,6 +157,7 @@ class _NoirGameScreenState extends State<NoirGameScreen>
     if (_transitioningChapter) return;
     _transitioningChapter = true;
     await ChapterProgress.clearSession();
+    _persistAndSyncScore(score);
 
     final nextIndex = finishedIndex + 1;
     final hasNext = nextIndex < TrackInfo.bundledTracks.length;
@@ -242,6 +296,7 @@ class _NoirGameScreenState extends State<NoirGameScreen>
                       );
                     }
                   },
+                  onLeaderboard: () => _openHighScores(hudState.score),
                   onMenu: () => Navigator.of(context).pop(),
                 ),
             ],
@@ -260,6 +315,7 @@ class _NoirStateOverlay extends StatelessWidget {
     required this.onResume,
     required this.onRestart,
     required this.onNextStage,
+    required this.onLeaderboard,
     required this.onMenu,
   });
 
@@ -269,6 +325,7 @@ class _NoirStateOverlay extends StatelessWidget {
   final VoidCallback onResume;
   final VoidCallback onRestart;
   final VoidCallback onNextStage;
+  final VoidCallback onLeaderboard;
   final VoidCallback onMenu;
 
   @override
@@ -344,6 +401,14 @@ class _NoirStateOverlay extends StatelessWidget {
                 label: 'YENİDEN BAŞLAT',
                 primary: hudState.isGameOver,
                 onTap: onRestart,
+              ),
+            ],
+            if (hudState.isGameOver || (hudState.stageCleared && !hasNextChapter)) ...[
+              const SizedBox(height: 10),
+              _OverlayButton(
+                label: 'SKOR SIRALAMASI',
+                primary: false,
+                onTap: onLeaderboard,
               ),
             ],
             const SizedBox(height: 10),
