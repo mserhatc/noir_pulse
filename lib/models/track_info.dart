@@ -63,7 +63,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/yorgunuz.lrc',
       lrcIsAsset: true,
-      spotifyUrl: artistSpotifyUrl,
+      spotifyUrl: 'https://open.spotify.com/track/5eSbWMUWJmc69HkLR2VUZc',
     ),
     TrackInfo(
       id: 'senden_uzak',
@@ -93,7 +93,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/senden_sonra.lrc',
       lrcIsAsset: true,
-      spotifyUrl: artistSpotifyUrl,
+      spotifyUrl: 'https://open.spotify.com/track/5WgE83WacGDSkqgAGEOp6z',
     ),
     TrackInfo(
       id: 'kirilirim',
@@ -108,7 +108,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/kirilirim.lrc',
       lrcIsAsset: true,
-      spotifyUrl: artistSpotifyUrl,
+      spotifyUrl: 'https://open.spotify.com/track/0GJ8qv5pPW2aRJlFUHwcf4',
     ),
     TrackInfo(
       id: 'sakin_aglama',
