@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flame/game.dart';
@@ -37,7 +36,6 @@ class _NoirGameScreenState extends State<NoirGameScreen>
   bool _loading = true;
   bool _allChaptersCompleted = false;
   bool _transitioningChapter = false;
-  Timer? _advanceTimer;
 
   @override
   void initState() {
@@ -117,7 +115,6 @@ class _NoirGameScreenState extends State<NoirGameScreen>
     required int carryScore,
     SavedGameSession? resumeSession,
   }) async {
-    _advanceTimer?.cancel();
     setState(() {
       _loading = true;
       _allChaptersCompleted = false;
@@ -170,13 +167,6 @@ class _NoirGameScreenState extends State<NoirGameScreen>
     final hasNext = nextIndex < TrackInfo.bundledTracks.length;
     if (hasNext) {
       await ChapterProgress.unlockUpTo(nextIndex);
-      if (!mounted) return;
-      // Brief pause to celebrate chapter clear, then automatically start the next chapter's song
-      _advanceTimer?.cancel();
-      _advanceTimer = Timer(const Duration(milliseconds: 1400), () {
-        if (!mounted) return;
-        _loadChapter(nextIndex, carryScore: score);
-      });
     } else {
       if (!mounted) return;
       setState(() {
@@ -204,7 +194,6 @@ class _NoirGameScreenState extends State<NoirGameScreen>
   @override
   void dispose() {
     _saveCurrentSession();
-    _advanceTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _audioEngine.dispose();
     super.dispose();
@@ -345,7 +334,7 @@ class _NoirStateOverlay extends StatelessWidget {
         subtitle = 'TOPLAM SKOR ${hudState.score}';
       } else {
         title = 'BÖLÜM ${hudState.stage} TAMAMLANDI';
-        subtitle = 'SONRAKİ BÖLÜM BAŞLIYOR...';
+        subtitle = 'TOPLAM SKOR ${hudState.score}';
       }
     } else if (hudState.isGameOver) {
       title = 'PERDE KAPANDI';
@@ -410,7 +399,7 @@ class _NoirStateOverlay extends StatelessWidget {
                 onTap: onRestart,
               ),
             ],
-            if (hudState.isGameOver || (hudState.stageCleared && !hasNextChapter)) ...[
+            if (hudState.isGameOver || hudState.stageCleared) ...[
               const SizedBox(height: 10),
               _OverlayButton(
                 label: 'SKOR SIRALAMASI',
