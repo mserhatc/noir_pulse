@@ -11,6 +11,7 @@ import 'package:noir_pulse/models/chapter_progress.dart';
 import 'package:noir_pulse/models/track_info.dart';
 import 'package:noir_pulse/ui/noir_hud.dart';
 import 'package:noir_pulse/ui/score_overlays.dart';
+import 'package:noir_pulse/ui/spotify_icon.dart';
 import 'package:noir_pulse/utils/game_utils.dart';
 
 class NoirGameScreen extends StatefulWidget {
@@ -293,6 +294,9 @@ class _NoirGameScreenState extends State<NoirGameScreen>
                     }
                   },
                   onLeaderboard: () => _openHighScores(hudState.score),
+                  onListenSpotify: () => launchSpotifyUrl(
+                    TrackInfo.bundledTracks[_currentChapterIndex].spotifyUrl,
+                  ),
                   onMenu: _exitToMenu,
                 ),
             ],
@@ -312,6 +316,7 @@ class _NoirStateOverlay extends StatelessWidget {
     required this.onRestart,
     required this.onNextStage,
     required this.onLeaderboard,
+    required this.onListenSpotify,
     required this.onMenu,
   });
 
@@ -322,6 +327,7 @@ class _NoirStateOverlay extends StatelessWidget {
   final VoidCallback onRestart;
   final VoidCallback onNextStage;
   final VoidCallback onLeaderboard;
+  final VoidCallback onListenSpotify;
   final VoidCallback onMenu;
 
   @override
@@ -402,6 +408,13 @@ class _NoirStateOverlay extends StatelessWidget {
             if (hudState.isGameOver || hudState.stageCleared) ...[
               const SizedBox(height: 10),
               _OverlayButton(
+                label: "SPOTIFY'DA DİNLE",
+                primary: false,
+                leading: const SpotifyIcon(size: 16, color: Colors.white),
+                onTap: onListenSpotify,
+              ),
+              const SizedBox(height: 10),
+              _OverlayButton(
                 label: 'SKOR SIRALAMASI',
                 primary: false,
                 onTap: onLeaderboard,
@@ -425,11 +438,13 @@ class _OverlayButton extends StatelessWidget {
     required this.label,
     required this.primary,
     required this.onTap,
+    this.leading,
   });
 
   final String label;
   final bool primary;
   final VoidCallback onTap;
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -444,13 +459,23 @@ class _OverlayButton extends StatelessWidget {
           side: const BorderSide(color: Colors.white70),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
         ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            fontWeight: FontWeight.w800,
-            letterSpacing: 2.2,
-            fontSize: 12,
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (leading != null) ...[
+              leading!,
+              const SizedBox(width: 8),
+            ],
+            Text(
+              label,
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                letterSpacing: 2.2,
+                fontSize: 12,
+              ),
+            ),
+          ],
         ),
       ),
     );

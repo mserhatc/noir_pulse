@@ -4,6 +4,7 @@ import 'package:noir_pulse/models/chapter_progress.dart';
 import 'package:noir_pulse/models/track_info.dart';
 import 'package:noir_pulse/ui/noir_game_screen.dart';
 import 'package:noir_pulse/ui/score_overlays.dart';
+import 'package:noir_pulse/ui/spotify_icon.dart';
 import 'package:noir_pulse/utils/game_utils.dart';
 
 class NoirMenuScreen extends StatefulWidget {
@@ -354,6 +355,24 @@ class _NoirMenuScreenState extends State<NoirMenuScreen> {
                                   color: Colors.white60,
                                 ),
                               ],
+                              const SizedBox(width: 8),
+                              Tooltip(
+                                message: "Spotify'da Dinle",
+                                child: InkWell(
+                                  onTap: () =>
+                                      launchSpotifyUrl(track.spotifyUrl),
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(4),
+                                    child: SpotifyIcon(
+                                      size: 20,
+                                      color: selected
+                                          ? Colors.white
+                                          : Colors.white70,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ),

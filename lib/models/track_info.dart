@@ -1,4 +1,7 @@
 class TrackInfo {
+  static const String artistSpotifyUrl =
+      'https://open.spotify.com/artist/0CsIKCYHcjN5XOc6Q7iJhb';
+
   const TrackInfo({
     required this.id,
     required this.chapterNumber,
@@ -12,6 +15,7 @@ class TrackInfo {
     required this.isAsset,
     this.lrcPath,
     this.lrcIsAsset = true,
+    this.spotifyUrl = artistSpotifyUrl,
   });
 
   final String id;
@@ -26,6 +30,7 @@ class TrackInfo {
   final bool isAsset;
   final String? lrcPath;
   final bool lrcIsAsset;
+  final String spotifyUrl;
 
   /// All 12 chapters ordered from easiest (slowest tempo, sparsest vocals) to
   /// hardest (fastest tempo and highest vocal word density).
@@ -43,6 +48,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/bekledim.lrc',
       lrcIsAsset: true,
+      spotifyUrl: 'https://open.spotify.com/track/3Y7B7zDZyHIzXKxSnVodKg',
     ),
     TrackInfo(
       id: 'yorgunuz',
@@ -57,6 +63,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/yorgunuz.lrc',
       lrcIsAsset: true,
+      spotifyUrl: artistSpotifyUrl,
     ),
     TrackInfo(
       id: 'senden_uzak',
@@ -71,6 +78,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/senden_uzak.lrc',
       lrcIsAsset: true,
+      spotifyUrl: 'https://open.spotify.com/track/4h42nBlozCjNa0bZPDe5CM',
     ),
     TrackInfo(
       id: 'senden_sonra',
@@ -85,6 +93,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/senden_sonra.lrc',
       lrcIsAsset: true,
+      spotifyUrl: artistSpotifyUrl,
     ),
     TrackInfo(
       id: 'kirilirim',
@@ -99,6 +108,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/kirilirim.lrc',
       lrcIsAsset: true,
+      spotifyUrl: artistSpotifyUrl,
     ),
     TrackInfo(
       id: 'sakin_aglama',
@@ -113,6 +123,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/sakin_aglama.lrc',
       lrcIsAsset: true,
+      spotifyUrl: 'https://open.spotify.com/track/2l6Ao0TfuHbdZelSgaNdZv',
     ),
     TrackInfo(
       id: 'sence_inanirmiyim',
@@ -127,6 +138,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/sence_inanirmiyim.lrc',
       lrcIsAsset: true,
+      spotifyUrl: artistSpotifyUrl,
     ),
     TrackInfo(
       id: 'polyanna',
@@ -141,6 +153,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/polyanna.lrc',
       lrcIsAsset: true,
+      spotifyUrl: artistSpotifyUrl,
     ),
     TrackInfo(
       id: 'kizima',
@@ -155,6 +168,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/kizima.lrc',
       lrcIsAsset: true,
+      spotifyUrl: 'https://open.spotify.com/track/5SuLmya0ktEkeyOZKrlmYA',
     ),
     TrackInfo(
       id: 'zehir_tadin',
@@ -169,6 +183,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/zehir_tadin.lrc',
       lrcIsAsset: true,
+      spotifyUrl: 'https://open.spotify.com/track/0HrUdGoREqsjyTxlLR6isK',
     ),
     TrackInfo(
       id: 'ilk_bulusma',
@@ -183,6 +198,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/ilk_bulusma.lrc',
       lrcIsAsset: true,
+      spotifyUrl: 'https://open.spotify.com/track/3zuEdfGsEuXF7gxN3J2nH8',
     ),
     TrackInfo(
       id: 'senli_masallar',
@@ -197,6 +213,7 @@ class TrackInfo {
       isAsset: true,
       lrcPath: 'assets/lyrics/senli_masallar.lrc',
       lrcIsAsset: true,
+      spotifyUrl: 'https://open.spotify.com/track/5JChPTCdm1SJASPZiYdojG',
     ),
   ];
 }
