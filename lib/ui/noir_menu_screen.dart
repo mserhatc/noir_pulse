@@ -141,17 +141,6 @@ class _NoirMenuScreenState extends State<NoirMenuScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 12),
-              // Title Header
-              const Text(
-                'FLUTTER • FLAME • SOLOUD FFT • FILM NOIR',
-                style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 10,
-                  letterSpacing: 2.6,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
