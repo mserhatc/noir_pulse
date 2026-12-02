@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:noir_pulse/ui/noir_menu_screen.dart';
+import 'package:noir_pulse/ui/noir_splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +20,9 @@ Future<void> main() async {
 }
 
 class NoirPulseApp extends StatelessWidget {
-  const NoirPulseApp({super.key});
+  const NoirPulseApp({super.key, this.showSplash = true});
+
+  final bool showSplash;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class NoirPulseApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const NoirMenuScreen(),
+      home: showSplash ? const NoirSplashScreen() : const NoirMenuScreen(),
     );
   }
 }

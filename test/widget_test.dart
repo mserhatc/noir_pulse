@@ -105,7 +105,7 @@ void main() {
 
   testWidgets('NoirPulseApp renders chapters ordered by difficulty with locks',
       (tester) async {
-    await tester.pumpWidget(const NoirPulseApp());
+    await tester.pumpWidget(const NoirPulseApp(showSplash: false));
     expect(find.text('NOIR PULSE'), findsOneWidget);
     expect(find.text('BEKLEDİM'), findsOneWidget);
     expect(find.text('BÖLÜM 1 BAŞLAT'), findsOneWidget);
