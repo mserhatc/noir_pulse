@@ -21,6 +21,7 @@ class GameHudState {
     required this.stage,
     required this.trackTitle,
     required this.positionMs,
+    required this.durationMs,
     required this.isPaused,
     required this.isGameOver,
     required this.stageCleared,
@@ -38,6 +39,7 @@ class GameHudState {
   final int stage;
   final String trackTitle;
   final int positionMs;
+  final int durationMs;
   final bool isPaused;
   final bool isGameOver;
   final bool stageCleared;
@@ -84,6 +86,7 @@ class NoirPulseGame extends FlameGame {
            stage: track.chapterNumber,
            trackTitle: track.title,
            positionMs: resumeSession?.positionMs ?? 0,
+           durationMs: track.durationMs,
            isPaused: false,
            isGameOver: false,
            stageCleared: false,
@@ -1458,6 +1461,7 @@ class NoirPulseGame extends FlameGame {
       stage: _stage,
       trackTitle: track.title,
       positionMs: audioEngine.positionMs,
+      durationMs: track.durationMs,
       isPaused: _isPaused,
       isGameOver: _isGameOver,
       stageCleared: _stageCleared,

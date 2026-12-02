@@ -46,7 +46,7 @@ class NoirHud extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${state.trackTitle} • ${_formatTime(state.positionMs)}',
+                        '${state.trackTitle} • ${_formatTime((state.durationMs - state.positionMs).clamp(0, state.durationMs))}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -143,12 +143,15 @@ class NoirHud extends StatelessWidget {
                   }),
                 ),
                 const Spacer(),
-                // Life / Missed boxes counter on the right edge (3 missed boxes -> Game Over)
+                // Remaining life boxes on the right edge (3 red boxes -> empty as lives are lost)
                 Row(
                   children: List.generate(
                     NoirPulseGame.maxMissedWords,
                     (i) {
-                      final missed = i < state.missedWords;
+                      final remainingLives =
+                          (NoirPulseGame.maxMissedWords - state.missedWords)
+                              .clamp(0, NoirPulseGame.maxMissedWords);
+                      final hasLife = i < remainingLives;
                       return Padding(
                         padding: EdgeInsets.only(
                           left: i == 0 ? 0 : 5,
@@ -158,11 +161,11 @@ class NoirHud extends StatelessWidget {
                           height: 9,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(1.5),
-                            color: missed
+                            color: hasLife
                                 ? const Color(0xFFFF3B4E)
                                 : Colors.transparent,
                             border: Border.all(
-                              color: missed
+                              color: hasLife
                                   ? const Color(0xFFFF3B4E)
                                   : Colors.white54,
                               width: 1.2,
