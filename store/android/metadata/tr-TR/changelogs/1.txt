@@ -1,0 +1,5 @@
+Noir Pulse 1.0.0 ilk sürümü yayında!
+• 12 aşamalı Film Noir ritim ve şarkı sözü bölümü
+• Gerçek zamanlı FFT ses spektrumu ve duvar sekmeli nişan mekaniği
+• Otomatik kayıt ile kaldığın yerden devam etme
+• Global skor sıralaması ve Spotify parça bağlantıları

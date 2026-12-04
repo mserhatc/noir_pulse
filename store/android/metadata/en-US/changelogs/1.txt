@@ -1,0 +1,5 @@
+Noir Pulse 1.0.0 initial release!
+• 12 progressive Film Noir rhythm & lyric chapters
+• Real-time FFT audio visualization and wall-bounce aiming
+• Auto-save session resume
+• Global high-score leaderboard and Spotify track links

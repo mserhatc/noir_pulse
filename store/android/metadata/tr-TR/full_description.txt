@@ -1,0 +1,27 @@
+NOIR PULSE — Film Noir atmosferinde gerçek zamanlı FFT ses analizi ve şarkı sözü senkronlu ritim oyunu!
+
+Müziğin ritmini yakala, gölgelerden süzülen şarkı sözlerine nişan al ve duvarlardan sekerek kombo zincirleri kur. Her şarkı kendi temposuna ve söz yoğunluğuna sahip eşsiz bir bölüm!
+
+ÖNE ÇIKAN ÖZELLİKLER
+• Gerçek Zamanlı FFT Ses Analizi: Bas vuruşları ve vokal frekansları sahneyi canlı olarak şekillendirir; her vuruşta görsel nabzı hisset.
+• Şarkı Sözü Senkronlu Oynanış: Parçaların zaman damgalı sözleri ritimle eşzamanlı olarak iner; nişan hattını ve duvar sekmelerini kullanarak kelimeleri vur.
+• 12 Aşamalı Bölüm (Kolaydan Zora): 68 BPM’den 134 BPM’e uzanan 12 özgün Türkçe parça:
+  1. Bekledim (68 BPM — Çok Kolay)
+  2. Yorgunuz (70 BPM — Çok Kolay)
+  3. Senden Uzak (88 BPM — Kolay)
+  4. Senden Sonra (78 BPM — Kolay)
+  5. Kırılırım (85 BPM — Kolay-Orta)
+  6. Sakın Ağlama (92 BPM — Orta)
+  7. Sence İnanır Mıyım (108 BPM — Orta)
+  8. Polyanna (126 BPM — Orta-Zor)
+  9. Kızıma (96 BPM — Orta-Zor)
+  10. Zehir Tadın (127 BPM — Zor)
+  11. İlk Buluşma (124 BPM — Zor)
+  12. Senli Masallar (134 BPM — Çok Zor)
+• Güçlendirmeler ve Kombo Sistemi: Çoklu top fırlatma, kesintisiz isabet komboları ve özel güçlendirmelerle yüksek skorlara ulaş.
+• Kaldığın Yerden Devam Et: Yarım kalan bölümünü otomatik kaydet ve dilediğin zaman kaldığın saniyeden sürdür.
+• Global Skor Sıralaması: Yalnızca oyuncu adını girerek en yüksek skorunu dünya sıralamasına gönder ve diğer oyuncularla yarış.
+• Sinematik Film Noir Estetiği: Yüksek kontrastlı monokrom görseller, özel shader efektleri ve sade arayüz.
+• Spotify Entegrasyonu: Beğendiğin bölüm şarkılarını tek dokunuşla Spotify’da dinle.
+
+Kulaklıklarını tak, ritme odaklan ve karanlığın içindeki nabzı yakala!

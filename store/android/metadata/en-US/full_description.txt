@@ -1,0 +1,15 @@
+NOIR PULSE — A cinematic Film Noir rhythm and lyric-shooting game powered by real-time FFT audio analysis!
+
+Feel the beat, aim with precision wall-bounce trajectories, and shatter descending song lyrics synchronized to the music. Every track is a handcrafted chapter with its own BPM, pacing, and vocal rhythm.
+
+KEY FEATURES
+• Real-Time FFT Audio Analysis: Live bass kicks and vocal frequencies drive the visual pulse, beat flashes, and monochrome spectrum.
+• Lyric-Synchronized Word Shooter: Time-synced lyrics descend in rhythm with each song. Launch multi-ball volleys, bounce off walls, and chain high-scoring combos.
+• 12 Progressive Chapters (Easy to Extreme): Unlock 12 original Turkish tracks ranging from 68 BPM to 134 BPM — from slow atmospheric melodies to intense fast-paced finales.
+• Power-Ups & Combo Multipliers: Trigger dynamic power-ups and keep your accuracy streak alive to maximize your score.
+• Auto-Save & Resume: Pick up right where you left off in any unfinished chapter.
+• Global High-Score Leaderboard: Enter a player name to submit your top score and compete worldwide — no complex sign-up required.
+• Minimalist Film Noir Visuals: Stark black-and-white aesthetic, custom post-processing shaders, and crisp 60 FPS gameplay.
+• Spotify Track Links: Listen to your favorite chapter tracks directly on Spotify with a single tap.
+
+Put on your headphones, lock onto the rhythm, and feel the pulse in the dark.

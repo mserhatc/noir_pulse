@@ -1,0 +1,1 @@
+Gerçek zamanlı FFT ritim ve şarkı sözü vurma oyunu. Film Noir atmosferinde!

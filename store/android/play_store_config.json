@@ -1,0 +1,87 @@
+{
+  "app_name": "Noir Pulse",
+  "package_name": "com.noirpulse.noir_pulse",
+  "default_language": "tr-TR",
+  "additional_languages": ["en-US"],
+  "app_or_game": "GAME",
+  "category": "MUSIC",
+  "tags": ["Music", "Rhythm", "Arcade", "Word", "Single player"],
+  "free_or_paid": "FREE",
+  "contains_ads": false,
+  "in_app_purchases": false,
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "contact": {
+    "developer_name": "Serhat Çakır / ZMA Games",
+    "email": "mserhatc@gmail.com",
+    "website": "http://dizizi.net/noir_pulse/",
+    "privacy_policy_url": "http://dizizi.net/noir_pulse/privacy-policy.html",
+    "delete_data_url": "http://dizizi.net/noir_pulse/delete-data.html"
+  },
+  "content_rating": {
+    "violence": false,
+    "sexual_content": false,
+    "profanity": false,
+    "controlled_substances": false,
+    "gambling": false,
+    "user_interaction": "leaderboard_nickname_only",
+    "shares_location": false,
+    "digital_purchases": false,
+    "expected_rating": {
+      "PEGI": "3",
+      "ESRB": "Everyone",
+      "USK": "0"
+    }
+  },
+  "target_audience": {
+    "target_age_groups": ["13-15", "16-17", "18_and_over"],
+    "appeals_to_children": false
+  },
+  "data_safety": {
+    "collects_or_shares_data": true,
+    "shares_with_third_parties": false,
+    "data_types_collected": [
+      {
+        "category": "Personal info",
+        "type": "Name (optional player nickname for leaderboard)",
+        "optional": true,
+        "purpose": "App functionality"
+      },
+      {
+        "category": "Device or other IDs",
+        "type": "App-generated random UUID (for leaderboard identification)",
+        "optional": false,
+        "purpose": "App functionality"
+      },
+      {
+        "category": "App activity",
+        "type": "Game high score & country/locale code",
+        "optional": true,
+        "purpose": "App functionality"
+      }
+    ],
+    "encrypted_in_transit_note": "WARNING: lib/api/api.dart currently uses http://zmagames.com/nine/api/ (cleartext HTTP). Switch to HTTPS if the server supports TLS so Google Play Data Safety can declare encrypted-in-transit = true.",
+    "account_creation_required": false,
+    "data_deletion_available": true
+  },
+  "declarations": {
+    "app_access": "All functionality is available without special access",
+    "news_app": false,
+    "covid_19_app": false,
+    "government_app": false,
+    "financial_features": false,
+    "health_features": false
+  },
+  "graphics": {
+    "app_icon": "graphics/icon_512x512.png",
+    "feature_graphic": "graphics/feature_graphic_1024x500.png",
+    "phone_screenshots_dir": "graphics/phone_screenshots/",
+    "tablet_7_inch_screenshots_dir": "graphics/tablet_7_inch_screenshots/",
+    "tablet_10_inch_screenshots_dir": "graphics/tablet_10_inch_screenshots/"
+  },
+  "release_build": {
+    "command": "flutter build appbundle --release",
+    "output_aab": "build/app/outputs/bundle/release/app-release.aab",
+    "signing_note": "Requires android/key.properties with upload keystore credentials before building production AAB."
+  }
+}

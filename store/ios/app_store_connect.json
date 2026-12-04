@@ -1,0 +1,82 @@
+{
+  "app_name": "Noir Pulse",
+  "bundle_id": "com.noirpulse.noirPulse",
+  "sku": "noir-pulse-ios-001",
+  "primary_language": "tr",
+  "additional_languages": ["en-US"],
+  "version": "1.0.0",
+  "build_number": "1",
+  "platforms": ["iOS"],
+  "minimum_os_version": "15.0",
+  "categories": {
+    "primary": "GAMES",
+    "primary_subcategory_1": "MUSIC",
+    "primary_subcategory_2": "ARCADE"
+  },
+  "pricing": {
+    "price_tier": "FREE",
+    "in_app_purchases": false,
+    "contains_ads": false
+  },
+  "age_rating": {
+    "rating": "4+",
+    "cartoon_or_fantasy_violence": "NONE",
+    "realistic_violence": "NONE",
+    "prolonged_graphic_violence": "NONE",
+    "profanity_or_crude_humor": "NONE",
+    "mature_or_suggestive_themes": "NONE",
+    "horror_or_fear_themes": "NONE",
+    "medical_or_treatment_info": "NONE",
+    "alcohol_tobacco_or_drug_use": "NONE",
+    "simulated_gambling": "NONE",
+    "sexual_content_or_nudity": "NONE",
+    "unrestricted_web_access": false,
+    "gambling_and_contests": false
+  },
+  "app_privacy": {
+    "collects_data": true,
+    "tracking": false,
+    "data_not_linked_to_user": [
+      {
+        "category": "Contact Info / Name (Optional Nickname)",
+        "purpose": "App Functionality (Leaderboard Display Name)"
+      },
+      {
+        "category": "Identifiers / Device ID",
+        "purpose": "App Functionality (Random App-Generated UUID v4 for Leaderboard)"
+      },
+      {
+        "category": "Usage Data / Gameplay Content",
+        "purpose": "App Functionality (High Score & Locale Code)"
+      }
+    ]
+  },
+  "export_compliance": {
+    "uses_non_exempt_encryption": false,
+    "info_plist_key": "ITSAppUsesNonExemptEncryption = false"
+  },
+  "urls": {
+    "website": "http://dizizi.net/noir_pulse/",
+    "support_url": "http://dizizi.net/noir_pulse/support.html",
+    "privacy_policy_url": "http://dizizi.net/noir_pulse/privacy-policy.html",
+    "delete_data_url": "http://dizizi.net/noir_pulse/delete-data.html"
+  },
+  "contact_and_review": {
+    "contact_first_name": "Serhat",
+    "contact_last_name": "Çakır",
+    "contact_email": "mserhatc@gmail.com",
+    "contact_phone": "",
+    "sign_in_required": false,
+    "review_notes": "Noir Pulse is a rhythm & lyric-shooting arcade game featuring 12 original Turkish songs synced to lyrics. No login is required to play; entering a player nickname is optional and only used to post high scores to the global leaderboard. Chapters unlock progressively from Chapter 1 to Chapter 12. All bundled music tracks are original/licensed tracks linked to the artist's Spotify profile."
+  },
+  "graphics": {
+    "app_icon_1024": "graphics/app_icon_1024x1024.png",
+    "iphone_6_7_screenshots_dir": "graphics/screenshots/iphone_6_7_inch/",
+    "ipad_13_screenshots_dir": "graphics/screenshots/ipad_13_inch/"
+  },
+  "release_build": {
+    "command": "flutter build ipa --release",
+    "output_ipa": "build/ios/ipa/",
+    "signing_note": "Requires Apple Developer Team ID (DEVELOPMENT_TEAM) and registered Bundle ID com.noirpulse.noirPulse in Apple Developer Portal."
+  }
+}
